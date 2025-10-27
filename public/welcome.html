@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi - Connecté</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 50px;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1a1a2e;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+        
+        .info-card {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .info-value {
+            color: #1f2937;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .timer-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+        }
+        
+        .timer-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        
+        .timer-display {
+            color: white;
+            font-size: 48px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 8px;
+        }
+        
+        .timer-unit {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 16px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: white;
+            border-radius: 10px;
+            transition: width 1s linear;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            color: #374151;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+        }
+        
+        .btn:hover {
+            background: #f9fafb;
+            border-color: #667eea;
+            color: #667eea;
+        }
+        
+        .btn-danger {
+            background: #fee2e2;
+            color: #dc2626;
+            border-color: #fca5a5;
+        }
+        
+        .btn-danger:hover {
+            background: #fecaca;
+        }
+        
+        .status {
+            text-align: center;
+            padding: 12px;
+            background: #d1fae5;
+            color: #065f46;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">✓</div>
+        
+        <h1>Connexion réussie!</h1>
+        <p class="subtitle">Profitez de votre accès internet</p>
+        
+        <div class="info-card">
+            <div class="info-row">
+                <span class="info-label">Utilisateur</span>
+                <span class="info-value" id="username">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Expire le</span>
+                <span class="info-value" id="expiryDate">-</span>
+            </div>
+        </div>
+        
+        <div class="timer-card">
+            <div class="timer-label">Temps restant</div>
+            <div class="timer-display" id="timeRemaining">--:--:--</div>
+            <div class="timer-unit" id="timeUnit">heures : minutes : secondes</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+        
+        <button class="btn" onclick="window.open('https://google.com', '_blank')">
+            🌐 Naviguer sur Internet
+        </button>
+        
+        <button class="btn btn-danger" onclick="logout()">
+            🚪 Déconnexion
+        </button>
+        
+        <div class="status">
+            ● Connecté et actif
+        </div>
+    </div>
+    
+    <script>
+        // Get session data
+        const sessionId = localStorage.getItem('sessionId');
+        const expiresAt = localStorage.getItem('expiresAt');
+        const username = localStorage.getItem('username');
+        
+        // Check if session exists - SINGLE CHECK, NO LOOP
+        if (!sessionId || !expiresAt) {
+            // Clear storage
+            localStorage.clear();
+            // Show error message instead of redirect
+            document.body.innerHTML = `
+                <div style="text-align:center; padding:50px; font-family:Arial; background:#667eea; min-height:100vh; display:flex; align-items:center; justify-content:center;">
+                    <div style="background:white; padding:40px; border-radius:20px; max-width:400px;">
+                        <h1 style="color:#dc2626; margin-bottom:20px;">❌ Session Invalide</h1>
+                        <p style="color:#6b7280; margin-bottom:30px;">Vous devez vous connecter avec un voucher valide.</p>
+                        <a href="/index.html" style="display:block; background:#667eea; color:white; padding:15px; border-radius:10px; text-decoration:none; font-weight:600;">
+                            Retour à la connexion
+                        </a>
+                    </div>
+                </div>
+            `;
+            throw new Error('No session'); // Stop script execution
+        }
+        
+        // Display user info
+        document.getElementById('username').textContent = username || '-';
+        
+        const expiryDate = new Date(expiresAt);
+        document.getElementById('expiryDate').textContent = expiryDate.toLocaleString('fr-FR', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+        
+        // Calculate total duration in seconds
+        const startTime = Date.now();
+        const endTime = expiryDate.getTime();
+        const totalDuration = (endTime - startTime) / 1000;
+        
+        // Update countdown timer
+        function updateTimer() {
+            const now = Date.now();
+            const remaining = Math.max(0, (endTime - now) / 1000);
+            
+            if (remaining <= 0) {
+                handleExpired();
+                return;
+            }
+            
+            // Calculate time components
+            const hours = Math.floor(remaining / 3600);
+            const minutes = Math.floor((remaining % 3600) / 60);
+            const seconds = Math.floor(remaining % 60);
+            
+            // Format with leading zeros
+            const formatted = [
+                hours.toString().padStart(2, '0'),
+                minutes.toString().padStart(2, '0'),
+                seconds.toString().padStart(2, '0')
+            ].join(':');
+            
+            document.getElementById('timeRemaining').textContent = formatted;
+            
+            // Update progress bar
+            const progress = (remaining / totalDuration) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Change color based on time remaining
+            if (remaining < 3600) { // Less than 1 hour
+                document.querySelector('.timer-card').style.background = 
+                    'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)';
+            }
+            if (remaining < 600) { // Less than 10 minutes
+                document.querySelector('.timer-card').style.background = 
+                    'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
+            }
+        }
+        
+        // Check session validity every 30 seconds
+        async function checkSession() {
+            try {
+                const response = await fetch('/api/customer/check-session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sessionId })
+                });
+                
+                const data = await response.json();
+                
+                if (!data.valid) {
+                    handleExpired();
+                }
+            } catch (error) {
+                console.error('Session check failed:', error);
+            }
+        }
+        
+        // Handle expired session
+        function handleExpired() {
+            clearInterval(timerInterval);
+            clearInterval(checkInterval);
+            localStorage.clear();
+            window.location.href = '/expired.html';
+        }
+        
+        // Logout function
+        async function logout() {
+            if (!confirm('Voulez-vous vraiment vous déconnecter?')) {
+                return;
+            }
+            
+            try {
+                await fetch('/api/customer/logout', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sessionId })
+                });
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+            
+            localStorage.clear();
+            window.location.href = '/index.html';
+        }
+        
+        // Start timers
+        updateTimer();
+        const timerInterval = setInterval(updateTimer, 1000);
+        const checkInterval = setInterval(checkSession, 30000); // Every 30 seconds
+    </script>
+</body>
+</html>
